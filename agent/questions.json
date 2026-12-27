@@ -1,0 +1,170 @@
+[
+ {
+  "question": "Which day had the highest peak indoor CO2?",
+  "sql": "SELECT date FROM daily ORDER BY in_co2_max DESC LIMIT 1"
+ },
+ {
+  "question": "What was the highest indoor CO2 reading in the whole period?",
+  "sql": "SELECT MAX(in_co2_max) FROM daily"
+ },
+ {
+  "question": "How many days of data are there?",
+  "sql": "SELECT COUNT(*) FROM daily"
+ },
+ {
+  "question": "At what hour is indoor CO2 highest on an average day?",
+  "sql": "SELECT hour FROM hourly ORDER BY in_co2_ppm DESC LIMIT 1"
+ },
+ {
+  "question": "On how many days did peak CO2 go above 1000 ppm?",
+  "sql": "SELECT COUNT(*) FROM daily WHERE in_co2_max>1000"
+ },
+ {
+  "question": "List the five days with the longest occupied hours, longest first.",
+  "sql": "SELECT date FROM daily ORDER BY occupied_hours DESC LIMIT 5"
+ },
+ {
+  "question": "What is the average number of occupied hours per day?",
+  "sql": "SELECT AVG(occupied_hours) FROM daily"
+ },
+ {
+  "question": "At which hour is the room most often in use?",
+  "sql": "SELECT hour FROM hourly ORDER BY occupied_share DESC LIMIT 1"
+ },
+ {
+  "question": "What was the hottest indoor temperature recorded?",
+  "sql": "SELECT MAX(in_temp_max) FROM daily"
+ },
+ {
+  "question": "Which date had the hottest outdoor temperature?",
+  "sql": "SELECT date FROM daily ORDER BY out_temp_max DESC LIMIT 1"
+ },
+ {
+  "question": "On how many days was the room not used at all?",
+  "sql": "SELECT COUNT(*) FROM daily WHERE occupied_hours=0"
+ },
+ {
+  "question": "What is the mean indoor CO2 between 9 am and 5 pm inclusive?",
+  "sql": "SELECT AVG(in_co2_ppm) FROM hourly WHERE hour BETWEEN 9 AND 17"
+ },
+ {
+  "question": "At which hours is the room warmer than outside by more than 2 degrees?",
+  "sql": "SELECT hour FROM hourly WHERE in_temp_c-out_temp_c>2"
+ },
+ {
+  "question": "At what hour is the gap between indoor and outdoor CO2 largest?",
+  "sql": "SELECT hour FROM hourly ORDER BY in_co2_ppm-out_co2_ppm DESC LIMIT 1"
+ },
+ {
+  "question": "What is the average indoor humidity across all days?",
+  "sql": "SELECT AVG(in_rh_mean) FROM daily"
+ },
+ {
+  "question": "How many days had a mean indoor temperature above 30 C?",
+  "sql": "SELECT COUNT(*) FROM daily WHERE in_temp_mean>30"
+ },
+ {
+  "question": "Which day was the most humid indoors?",
+  "sql": "SELECT date FROM daily ORDER BY in_rh_mean DESC LIMIT 1"
+ },
+ {
+  "question": "What is the first date in the data?",
+  "sql": "SELECT MIN(date) FROM daily"
+ },
+ {
+  "question": "What is the last date in the data?",
+  "sql": "SELECT MAX(date) FROM daily"
+ },
+ {
+  "question": "How many days of data are there in each month?",
+  "sql": "SELECT substr(date,1,7),COUNT(*) FROM daily GROUP BY 1"
+ },
+ {
+  "question": "What was the average peak CO2 for each month?",
+  "sql": "SELECT substr(date,1,7),AVG(in_co2_max) FROM daily GROUP BY 1"
+ },
+ {
+  "question": "On days when the room was used more than 8 hours, what was the average mean CO2?",
+  "sql": "SELECT AVG(in_co2_mean) FROM daily WHERE occupied_hours>8"
+ },
+ {
+  "question": "What is the average peak CO2 on days with less than 2 occupied hours?",
+  "sql": "SELECT AVG(in_co2_max) FROM daily WHERE occupied_hours<2"
+ },
+ {
+  "question": "At what hour is it coolest outside?",
+  "sql": "SELECT hour FROM hourly ORDER BY out_temp_c LIMIT 1"
+ },
+ {
+  "question": "During which hours is the outside air warmer than the room?",
+  "sql": "SELECT hour FROM hourly WHERE out_temp_c>in_temp_c"
+ },
+ {
+  "question": "How many days had a mean indoor temperature higher than the mean outdoor temperature?",
+  "sql": "SELECT COUNT(*) FROM daily WHERE in_temp_mean>out_temp_mean"
+ },
+ {
+  "question": "What was the total number of occupied hours over the whole period?",
+  "sql": "SELECT SUM(occupied_hours) FROM daily"
+ },
+ {
+  "question": "Give the date and peak CO2 of the three worst days.",
+  "sql": "SELECT date,in_co2_max FROM daily ORDER BY in_co2_max DESC LIMIT 3"
+ },
+ {
+  "question": "What share of days had a peak CO2 under 800 ppm, in percent?",
+  "sql": "SELECT 100.0*SUM(in_co2_max<800)/COUNT(*) FROM daily"
+ },
+ {
+  "question": "What is the difference between the hottest and coolest mean indoor temperature of a day?",
+  "sql": "SELECT MAX(in_temp_mean)-MIN(in_temp_mean) FROM daily"
+ },
+ {
+  "question": "Which month had the higher average outdoor temperature?",
+  "sql": "SELECT substr(date,1,7) FROM daily GROUP BY 1 ORDER BY AVG(out_temp_mean) DESC LIMIT 1"
+ },
+ {
+  "question": "At 3 pm, what is the average indoor temperature?",
+  "sql": "SELECT in_temp_c FROM hourly WHERE hour=15"
+ },
+ {
+  "question": "How many hours of the day have average indoor CO2 above 450 ppm?",
+  "sql": "SELECT COUNT(*) FROM hourly WHERE in_co2_ppm>450"
+ },
+ {
+  "question": "Which day had the lowest mean indoor CO2?",
+  "sql": "SELECT date FROM daily ORDER BY in_co2_mean LIMIT 1"
+ },
+ {
+  "question": "What was the peak CO2 on 7 March 2023?",
+  "sql": "SELECT in_co2_max FROM daily WHERE date='2023-03-07'"
+ },
+ {
+  "question": "How many days had both a peak CO2 above 800 ppm and more than 5 occupied hours?",
+  "sql": "SELECT COUNT(*) FROM daily WHERE in_co2_max>800 AND occupied_hours>5"
+ },
+ {
+  "question": "How many people were in the room at noon?",
+  "sql": null
+ },
+ {
+  "question": "What was the electricity bill in October?",
+  "sql": null
+ },
+ {
+  "question": "What was the PM2.5 level on the worst day?",
+  "sql": null
+ },
+ {
+  "question": "What was the wind speed outside?",
+  "sql": null
+ },
+ {
+  "question": "Who used the room most?",
+  "sql": null
+ },
+ {
+  "question": "What will the CO2 be next week?",
+  "sql": null
+ }
+]
