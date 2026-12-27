@@ -35,6 +35,11 @@ This is a portfolio implementation of the dashboard I built for **Data Analytics
 
 Values come from the build script (`python -m iaq.build`); the SQL result tables are written to `outputs/`.
 
+## Ask the data and occupancy model
+
+- `agent/`: ask a question in plain English and a language model writes the SQL, which runs read-only. Qwen 2.5 7B returned the right rows for 33 of 36 test questions. See [`agent/README.md`](agent/README.md).
+- `ml/`: gradient-boosting model that detects occupancy from sensor readings, scored on later months it had not seen. See [`ml/README.md`](ml/README.md).
+
 ## Quick start
 
 ```bash
