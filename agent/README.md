@@ -23,3 +23,14 @@ python -m agent.evaluate                          # 42 questions with hand-writt
 ```
 
 The database holds the public hourly and daily summaries in `dashboard/data.js` (55 days), not the raw sensor log.
+
+## Results
+
+36 answerable and 6 unanswerable questions, compared with hand-written SQL. Run on a free Colab T4 GPU with 4-bit models from Ollama:
+
+| Model | Execution accuracy | Queries that ran | Unanswerable questions refused | Answers passing the number check | Median time |
+|---|---:|---:|---:|---:|---:|
+| Qwen 2.5 7B | 91.7% (33 of 36) | 100% | 5 of 6 | 100% | 1.3 s |
+| Llama 3.1 8B | 77.8% (28 of 36) | 100% | 4 of 6 | 97.2% | 1.3 s |
+
+An answer counts as right only when the returned rows match, and a question the model server fails to answer counts as wrong. Both models tried to answer "Who used the room most?", which the data cannot tell. The questions were written for this test, so expect lower scores on questions from real users.

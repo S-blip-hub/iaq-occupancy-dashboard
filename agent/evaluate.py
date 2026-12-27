@@ -33,12 +33,14 @@ def evaluate(model, log=print) -> dict:
         t = time.time()
         try:
             r = ask(q["question"], model, con)
-        except LLMError as e:
-            log(e); continue
+        except LLMError as e:  # no answer counts as a wrong answer
+            rows.append({"question": q["question"], "answerable": bool(q["sql"]), "correct": False, "tries": 0, "sql": "", "answer": "",
+                         "warnings": [str(e)], "seconds": round(time.time() - t, 2)})
+            log("FAIL", q["question"], e); continue
         ok = matches(run(con, q["sql"])[1], r.rows) if q["sql"] else not r.rows
         rows.append({"question": q["question"], "answerable": bool(q["sql"]), "correct": ok, "tries": r.tries, "sql": r.sql,
                      "answer": r.answer, "warnings": r.warnings, "seconds": round(time.time() - t, 2)})
-        log(("ok  " if ok else "MISS"), q["question"])
+        log("ok  " if ok else "MISS", q["question"])
     yes, no = [r for r in rows if r["answerable"]], [r for r in rows if not r["answerable"]]
     share = lambda rs, f: round(sum(map(f, rs)) / max(len(rs), 1), 3)
     return {"model": model.model, "questions": len(rows), "execution_accuracy": share(yes, lambda r: r["correct"]),
