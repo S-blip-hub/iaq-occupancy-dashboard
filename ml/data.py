@@ -3,6 +3,10 @@ import numpy as np, pandas as pd
 from occupancy_ml import load
 
 
+NAMES = ["co2", "co2_gap", "dco2_1", "dco2_2", "dco2_4", "dco2_8", "co2_roll2h", "co2_vs_day_min", "temp", "dtemp_4",
+         "temp_gap", "rh", "ah", "drh_4", "hs", "hc", "wknd"]
+
+
 def features(d):
     F = pd.DataFrame(index=d.index); c = d.in_co2.interpolate(limit=2)
     F["co2"] = c; F["co2_gap"] = c - d.out_co2
