@@ -38,7 +38,7 @@ Values come from the build script (`python -m iaq.build`); the SQL result tables
 ## Ask the data and occupancy model
 
 - `agent/`: ask a question in plain English and a language model writes the SQL, which runs read-only. Qwen 2.5 7B returned the right rows for 33 of 36 test questions. See [`agent/README.md`](agent/README.md).
-- `ml/`: models that detect occupancy from sensor readings, from logistic regression to a PyTorch neural network, scored on later months they had not seen. See [`ml/README.md`](ml/README.md).
+- `ml/`: models that detect occupancy from sensor readings, from logistic regression and XGBoost to a PyTorch neural network, scored on later months they had not seen. Runs are tracked in MLflow and explained with SHAP. See [`ml/README.md`](ml/README.md).
 
 ## Quick start
 
